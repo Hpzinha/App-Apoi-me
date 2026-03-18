@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#1F1F1F</color>
+    <color name="verde">#0c3a3f</color>
+    <color name="verdeMedio">#2D6057</color>
+    <color name="verdeMusgo">#96A37F</color>
+    <color name="fundoTela">#FFE6A7</color>
+    <color name="cru">#D8B469</color>
+    <color name="dourado">#b0822b</color>
+
+</resources>

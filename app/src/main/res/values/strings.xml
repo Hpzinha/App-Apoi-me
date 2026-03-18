@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">TccApp</string>
+    <string name="open">Abrir menu</string>
+    <string name="close">Fechar menu</string>
+</resources>
