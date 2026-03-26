@@ -1,5 +1,7 @@
 package com.example.tccapp;
 
+import static java.lang.Math.abs;
+
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -60,7 +62,7 @@ public class telaLogin extends AppCompatActivity {
 
             String email = edtLogin.getText().toString().trim();
             String senha = edtSenha.getText().toString().trim();
-            String codigo = edtCodigo.getText().toString().trim();
+            int codigo = Integer.parseInt(edtCodigo.getText().toString().trim());
 
             if (email.isEmpty()) {
                 edtLogin.setError("Digite o email");
@@ -72,18 +74,17 @@ public class telaLogin extends AppCompatActivity {
                 return;
             }
 
-            if (codigo.isEmpty()) {
-                edtCodigo.setError("Digite o código");
+            if (codigo == 0) {
+                edtCodigo.setError("Digite o codigo de acesso");
                 return;
             }
 
-            Usuarios user = new Usuarios(email, senha, codigo);
+            Usuarios user = new Usuarios(codigo, email, senha);
 
             btLogin.setEnabled(false);
             btLogin.setText("Entrando...");
 
             usuarioService.login(user, new UsuarioService.ServiceCallback() {
-
                 @Override
                 public void onSuccess(String mensagem) {
 
@@ -107,25 +108,19 @@ public class telaLogin extends AppCompatActivity {
 
                     Toast.makeText(telaLogin.this, erro, Toast.LENGTH_LONG).show();
                 }
-
             });
-
         });
 
         // BOTÃO CADASTRAR
         btCadastrarL.setOnClickListener(v -> {
-
             Intent intent = new Intent(telaLogin.this, cadastro.class);
             startActivity(intent);
-
         });
 
         // ESQUECI SENHA
         txtEsqueciSenha.setOnClickListener(v -> {
-
             Intent intent = new Intent(telaLogin.this, PaginaEsqueciSenha.class);
             startActivity(intent);
-
         });
 
         // VERIFICAR LOGIN
@@ -155,50 +150,39 @@ public class telaLogin extends AppCompatActivity {
 
                 startActivity(new Intent(this, pagina_inicial.class));
 
-            }
-            else if (id == R.id.nav_sobre) {
+            } else if (id == R.id.nav_sobre) {
 
                 startActivity(new Intent(this, sobre.class));
 
-            }
-            else if (id == R.id.nav_anunciar) {
+            } else if (id == R.id.nav_anunciar) {
 
                 startActivity(new Intent(this, pagina_servicos.class)); //colocar em tds as paginas
 
-            }
-            else if (id == R.id.nav_cadastro) {
+            } else if (id == R.id.nav_cadastro) {
 
                 startActivity(new Intent(this, cadastro.class));
 
-            }
-            else if (id == R.id.nav_historico) {
+            } else if (id == R.id.nav_historico) {
 
                 startActivity(new Intent(this, historico_servico.class));
 
-            }
-            else if (id == R.id.nav_chat) {
+            } else if (id == R.id.nav_chat) {
 
                 startActivity(new Intent(this, Chat.class));
 
-            }
-
-            else if (id == R.id.nav_contratar) {
+            } else if (id == R.id.nav_contratar) {
 
                 startActivity(new Intent(this, pagina_servicos.class)); //colocar em tds as paginas
 
-            }
-
-            else if (id == R.id.nav_login) {
+            } else if (id == R.id.nav_login) {
 
                 Toast.makeText(this, "Você já está nesta Página", Toast.LENGTH_SHORT).show();
 
-            }
-            else if (id == R.id.nav_contato) {
+            } else if (id == R.id.nav_contato) {
 
                 startActivity(new Intent(this, contato.class));
 
-            }
-            else if (id == R.id.nav_sair) {
+            } else if (id == R.id.nav_sair) {
 
                 SharedPreferences.Editor editor = prefs.edit();
                 editor.putBoolean("logado", false);

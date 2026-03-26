@@ -6,23 +6,29 @@ public class Usuarios {
     private String nome;
     private String email;
     private String senha;
-    @SerializedName("telefone")
-    private String celular;
 
-    @SerializedName("img")
+    private String telefone;
+
     private String imagem;
 
     @SerializedName("chave")
-    private String chave;
+    private int chave;
 
     public Usuarios() {
 
     }
 
-    public Usuarios(String email, String senha, String chave) {
+    public Usuarios(int chave, String email, String senha){
+        this.chave = chave;
         this.email = email;
         this.senha = senha;
-        this.chave = chave;
+    }
+
+    public Usuarios(String nome, String email, String telefone, String senha) {
+        this.nome = nome;
+        this.email = email;
+        this.senha = senha;
+        this.telefone = telefone;
     }
 
     // NOME
@@ -52,15 +58,6 @@ public class Usuarios {
         this.senha = senha;
     }
 
-    // CELULAR
-    public String getCelular() {
-        return celular;
-    }
-
-    public void setCelular(String celular) {
-        this.celular = celular;
-    }
-
     // IMAGEM
     public String getImagem() {
         return imagem;
@@ -68,5 +65,21 @@ public class Usuarios {
 
     public void setImagem(String imagem) {
         this.imagem = imagem;
+    }
+
+    public String getTelefone() {
+        return telefone;
+    }
+
+    public void setTelefone(String telefone) {
+        this.telefone = telefone;
+    }
+
+    public int getChave() {
+        return chave;
+    }
+
+    public void setChave(int chave) {
+        this.chave = chave;
     }
 }

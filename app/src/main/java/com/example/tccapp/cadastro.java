@@ -16,13 +16,15 @@ import com.example.tccapp.entity.Usuarios;
 import com.google.android.material.navigation.NavigationView;
 
 public class cadastro extends AppCompatActivity {
-
     private UsuarioService usuarioService;
 
-    DrawerLayout drawerLayout;
-    ImageView btnMenu;
-    ImageView logoInicio;
-    NavigationView navigationView;
+    private DrawerLayout drawerLayout;
+
+    private ImageView btnMenu;
+
+    private ImageView logoInicio;
+
+    private NavigationView navigationView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -53,7 +55,6 @@ public class cadastro extends AppCompatActivity {
         Button btCadastrar2 = findViewById(R.id.btCadastrar2);
 
         btCadastrar2.setOnClickListener(v -> {
-
             String nome = edtNomeCad.getText().toString().trim();
             String email = edtEmailCad.getText().toString().trim();
             String celular = edtCell.getText().toString().trim();
@@ -62,17 +63,11 @@ public class cadastro extends AppCompatActivity {
             String senha2 = edtSenhaCad2.getText().toString();
 
             if (!senha.equals(senha2)) {
-                Toast.makeText(this,"As senhas não coincidem",Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "As senhas não coincidem", Toast.LENGTH_SHORT).show();
                 return;
             }
 
-            Usuarios user = new Usuarios();
-
-            user.setNome(nome);
-            user.setEmail(email);
-            user.setCelular(celular);
-            user.setSenha(senha);
-            user.setImagem("");
+            Usuarios user = new Usuarios(nome, email, celular, senha);
 
             btCadastrar2.setEnabled(false);
             btCadastrar2.setText("Enviando...");
@@ -82,7 +77,7 @@ public class cadastro extends AppCompatActivity {
                 @Override
                 public void onSuccess(String mensagem) {
 
-                    Toast.makeText(cadastro.this,"Cadastro realizado!",Toast.LENGTH_SHORT).show();
+                    Toast.makeText(cadastro.this, "Cadastro realizado!", Toast.LENGTH_SHORT).show();
 
                     startActivity(new Intent(cadastro.this, telaLogin.class));
 
@@ -95,30 +90,24 @@ public class cadastro extends AppCompatActivity {
                     btCadastrar2.setEnabled(true);
                     btCadastrar2.setText("Cadastrar");
 
-                    Toast.makeText(cadastro.this,erro,Toast.LENGTH_LONG).show();
+                    Toast.makeText(cadastro.this, erro, Toast.LENGTH_LONG).show();
                 }
-
             });
 
         });
 
         // CONTROLE MENU
-
         SharedPreferences prefs = getSharedPreferences("usuario", MODE_PRIVATE);
         boolean logado = prefs.getBoolean("logado", false);
 
         if (logado) {
-
             navigationView.getMenu().findItem(R.id.nav_login).setVisible(false);
             navigationView.getMenu().findItem(R.id.nav_cadastro).setVisible(false);
             navigationView.getMenu().findItem(R.id.nav_sair).setVisible(true);
-
         } else {
-
             navigationView.getMenu().findItem(R.id.nav_login).setVisible(true);
             navigationView.getMenu().findItem(R.id.nav_cadastro).setVisible(true);
             navigationView.getMenu().findItem(R.id.nav_sair).setVisible(false);
-
         }
 
         navigationView.setNavigationItemSelectedListener(item -> {
@@ -129,56 +118,45 @@ public class cadastro extends AppCompatActivity {
 
                 startActivity(new Intent(this, pagina_inicial.class));
 
-            }
-            else if (id == R.id.nav_sobre) {
+            } else if (id == R.id.nav_sobre) {
 
                 startActivity(new Intent(this, sobre.class));
 
-            }
-            else if (id == R.id.nav_login) {
+            } else if (id == R.id.nav_login) {
 
                 startActivity(new Intent(this, telaLogin.class));
 
-            }
-            else if (id == R.id.nav_contato) {
+            } else if (id == R.id.nav_contato) {
 
                 startActivity(new Intent(this, contato.class));
 
-            }
-            else if (id == R.id.nav_cadastro) {
+            } else if (id == R.id.nav_cadastro) {
 
                 Toast.makeText(this, "Você já está em cadastro", Toast.LENGTH_SHORT).show();
 
-            }
-            else if (id == R.id.nav_sair) {
+            } else if (id == R.id.nav_sair) {
 
                 SharedPreferences.Editor editor = prefs.edit();
                 editor.putBoolean("logado", false);
                 editor.apply();
 
-                Toast.makeText(this,"Você saiu da conta",Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Você saiu da conta", Toast.LENGTH_SHORT).show();
 
                 startActivity(new Intent(this, pagina_inicial.class));
                 finish();
-            }
-            else if (id == R.id.nav_historico) {
+            } else if (id == R.id.nav_historico) {
 
                 startActivity(new Intent(this, historico_servico.class));
 
-            }
-            else if (id == R.id.nav_chat) {
+            } else if (id == R.id.nav_chat) {
 
                 startActivity(new Intent(this, Chat.class));
 
-            }
-
-            else if (id == R.id.nav_anunciar) {
+            } else if (id == R.id.nav_anunciar) {
 
                 startActivity(new Intent(this, anuncio.class)); //colocar em tds as paginas
 
-            }
-
-            else if (id == R.id.nav_contratar) {
+            } else if (id == R.id.nav_contratar) {
 
                 startActivity(new Intent(this, pagina_servicos.class)); //colocar em tds as paginas
 
