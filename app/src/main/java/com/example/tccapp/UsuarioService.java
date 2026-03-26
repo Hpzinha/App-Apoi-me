@@ -16,7 +16,7 @@ public class UsuarioService {
 
     private UsuarioApi api;
 
-    private String baseUrl = "https://api-js-gamma.vercel.app/usuario";
+    private String baseUrl = BuildConfig.BASE_URL;
 
     public UsuarioService() {
         HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
