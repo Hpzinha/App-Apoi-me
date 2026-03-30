@@ -16,7 +16,7 @@ public class UsuarioService {
 
     private UsuarioApi api;
 
-    private String baseUrl = "";
+    private String baseUrl = "https://api-js-gamma.vercel.app/";
 
     public UsuarioService() {
         HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
@@ -47,32 +47,22 @@ public class UsuarioService {
 
             @Override
             public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
-
                 try {
-
                     if (response.isSuccessful()) {
-
                         String resposta = response.body().string();
                         callback.onSuccess(resposta);
-
                     } else {
-
                         String erro = response.errorBody().string();
                         callback.onError("Erro: " + erro);
-
                     }
-
                 } catch (Exception e) {
                     callback.onError(e.getMessage());
                 }
-
             }
 
             @Override
             public void onFailure(Call<ResponseBody> call, Throwable t) {
-
                 callback.onError("Erro de conexão: " + t.getMessage());
-
             }
         });
 

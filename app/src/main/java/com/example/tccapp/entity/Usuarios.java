@@ -3,47 +3,45 @@ package com.example.tccapp.entity;
 import com.google.gson.annotations.SerializedName;
 
 public class Usuarios {
-    private String nome;
     private String email;
+    private String nome;
     private String senha;
-    @SerializedName("telefone")
-    private String celular;
-
-    @SerializedName("img")
-    private String imagem;
-
-    @SerializedName("chave")
-    private String chave;
+    private int chave;
+    private String telefone;
 
     public Usuarios() {
 
     }
 
-    public Usuarios(String email, String senha, String chave) {
+    public Usuarios(String email, String senha, int chave) {
         this.email = email;
         this.senha = senha;
         this.chave = chave;
     }
 
-    // NOME
-    public String getNome() {
-        return nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
-    // EMAIL
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
+    public Usuarios(String email, String nome, String senha, String telefone) {
         this.email = email;
+        this.nome = nome;
+        this.senha = senha;
+        this.telefone = telefone;
     }
 
-    // SENHA
+    public String getTelefone() {
+        return telefone;
+    }
+
+    public void setTelefone(String telefone) {
+        this.telefone = telefone;
+    }
+
+    public int getChave() {
+        return chave;
+    }
+
+    public void setChave(int chave) {
+        this.chave = chave;
+    }
+
     public String getSenha() {
         return senha;
     }
@@ -52,21 +50,19 @@ public class Usuarios {
         this.senha = senha;
     }
 
-    // CELULAR
-    public String getCelular() {
-        return celular;
+    public String getNome() {
+        return nome;
     }
 
-    public void setCelular(String celular) {
-        this.celular = celular;
+    public void setNome(String nome) {
+        this.nome = nome;
     }
 
-    // IMAGEM
-    public String getImagem() {
-        return imagem;
+    public String getEmail() {
+        return email;
     }
 
-    public void setImagem(String imagem) {
-        this.imagem = imagem;
+    public void setEmail(String email) {
+        this.email = email;
     }
 }
