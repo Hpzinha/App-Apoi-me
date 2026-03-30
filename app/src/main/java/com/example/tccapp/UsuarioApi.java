@@ -8,11 +8,9 @@ import retrofit2.http.Body;
 import retrofit2.http.POST;
 
 public interface UsuarioApi {
-
     @POST("usuario")
     Call<ResponseBody> cadastrar(@Body Usuarios usuarios);
 
     @POST("login")
     Call<ResponseBody> login(@Body Usuarios usuarios);
-
 }

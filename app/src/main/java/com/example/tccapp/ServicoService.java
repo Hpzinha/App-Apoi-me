@@ -5,15 +5,16 @@ import retrofit2.converter.gson.GsonConverterFactory;
 
 public class ServicoService {
 
-    private static final String baseUrl = "https://api-js-gamma.vercel.app/";
-    public static ServicoApi getApi(){
+    private final String BASE_URL = "https://api-js-gamma.vercel.app/";
+    private Retrofit retrofit = null;
 
-        Retrofit retrofit = new Retrofit.Builder()
-                .baseUrl(baseUrl)
-                .addConverterFactory(GsonConverterFactory.create())
-                .build();
-
+    public ServicoApi getApi() {
+        if (retrofit == null) {
+            retrofit = new Retrofit.Builder()
+                    .baseUrl(BASE_URL)
+                    .addConverterFactory(GsonConverterFactory.create())
+                    .build();
+        }
         return retrofit.create(ServicoApi.class);
     }
-
 }

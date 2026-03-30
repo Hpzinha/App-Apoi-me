@@ -39,11 +39,9 @@ public class telaLogin extends AppCompatActivity {
 
         // LOGO VOLTAR PARA HOME
         logoInicio.setOnClickListener(v -> {
-
             Intent intent = new Intent(telaLogin.this, pagina_inicial.class);
             startActivity(intent);
             finish();
-
         });
 
         // CAMPOS
@@ -51,7 +49,7 @@ public class telaLogin extends AppCompatActivity {
         EditText edtSenha = findViewById(R.id.txtSenha);
         EditText edtCodigo = findViewById(R.id.txtAcesso);
 
-        Button btLogin = findViewById(R.id.btLogin);
+        Button btLogin = findViewById(R.id.btnCriar);
         Button btCadastrarL = findViewById(R.id.btCadastrarL);
 
         TextView txtEsqueciSenha = findViewById(R.id.esqueciSenha);
@@ -83,14 +81,18 @@ public class telaLogin extends AppCompatActivity {
             btLogin.setText("Entrando...");
 
             usuarioService.login(user, new UsuarioService.ServiceCallback() {
-
                 @Override
                 public void onSuccess(String mensagem) {
                     Toast.makeText(telaLogin.this, "Login efetuado!", Toast.LENGTH_SHORT).show();
 
                     SharedPreferences prefs = getSharedPreferences("usuario", MODE_PRIVATE);
                     SharedPreferences.Editor editor = prefs.edit();
+
                     editor.putBoolean("logado", true);
+                    editor.putInt("id", user.getId());
+                    editor.putString("nome", user.getNome());
+                    editor.putInt("chave", user.getChave());
+
                     editor.apply();
 
                     Intent intent = new Intent(telaLogin.this, pagina_inicial.class);
@@ -106,7 +108,6 @@ public class telaLogin extends AppCompatActivity {
                     Toast.makeText(telaLogin.this, erro, Toast.LENGTH_LONG).show();
                 }
             });
-
         });
 
         // BOTÃO CADASTRAR
