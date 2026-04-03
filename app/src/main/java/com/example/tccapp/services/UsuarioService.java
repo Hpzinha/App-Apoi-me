@@ -1,6 +1,7 @@
-package com.example.tccapp;
+package com.example.tccapp.services;
 
-import com.example.tccapp.entity.Usuarios;
+import com.example.tccapp.apis.UsuarioApi;
+import com.example.tccapp.entity.Usuario;
 
 import okhttp3.OkHttpClient;
 import okhttp3.ResponseBody;
@@ -42,7 +43,7 @@ public class UsuarioService {
     }
 
     // CADASTRO
-    public void cadastrar(Usuarios user, ServiceCallback<String> callback) {
+    public void cadastrar(Usuario user, ServiceCallback<String> callback) {
         api.cadastrar(user).enqueue(new Callback<ResponseBody>() {
 
             @Override
@@ -68,7 +69,7 @@ public class UsuarioService {
     }
 
     // LOGIN
-    public void login(Usuarios user, ServiceCallback<LoginResponse> callback) {
+    public void login(Usuario user, ServiceCallback<LoginResponse> callback) {
         api.login(user).enqueue(new Callback<LoginResponse>() {
 
             @Override
@@ -90,13 +91,13 @@ public class UsuarioService {
     // LoginResponse.java
     public class LoginResponse {
         private String mensagem;
-        private Usuarios usuario; // Certifique-se que a classe Usuarios tem os campos id, nome, email, codigo
+        private Usuario usuario; // Certifique-se que a classe Usuarios tem os campos id, nome, email, codigo
 
         public String getMensagem() {
             return mensagem;
         }
 
-        public Usuarios getUsuario() {
+        public Usuario getUsuario() {
             return usuario;
         }
     }

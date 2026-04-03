@@ -1,6 +1,10 @@
-package com.example.tccapp;
+package com.example.tccapp.services;
 
-import com.example.tccapp.entity.Servicos;
+import com.example.tccapp.apis.ServicoApi;
+import com.example.tccapp.entity.Categoria;
+import com.example.tccapp.entity.Servico;
+
+import java.util.List;
 
 import okhttp3.OkHttpClient;
 import okhttp3.ResponseBody;
@@ -17,7 +21,6 @@ public class ServicoService {
     private Retrofit retrofit = null;
 
     ServicoApi api;
-
     public ServicoService() {
         HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
         logging.setLevel(HttpLoggingInterceptor.Level.BODY);
@@ -35,23 +38,13 @@ public class ServicoService {
         api = retrofit.create(ServicoApi.class);
     }
 
-    public ServicoApi getApi() {
-        if (retrofit == null) {
-            retrofit = new Retrofit.Builder()
-                    .baseUrl(BASE_URL)
-                    .addConverterFactory(GsonConverterFactory.create())
-                    .build();
-        }
-        return retrofit.create(ServicoApi.class);
-    }
-
-    public interface ServiceCallback {
-        void onSuccess(String mensagem);
+    public interface ServiceCallback<T> {
+        void onSuccess(T resultado);
 
         void onError(String erro);
     }
 
-    public void addServico(Servicos servico, ServiceCallback callback) {
+    public void addServico(Servico servico, ServiceCallback<String> callback) {
         api.adicionarServico(servico).enqueue(new Callback<ResponseBody>() {
             @Override
             public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
@@ -70,6 +63,24 @@ public class ServicoService {
 
             @Override
             public void onFailure(Call<ResponseBody> call, Throwable t) {
+                callback.onError("Erro de conexão: " + t.getMessage());
+            }
+        });
+    }
+
+    public void listarCategorias(ServiceCallback<List<Categoria>> callback) {
+        api.categorias().enqueue(new Callback<List<Categoria>>() {
+            @Override
+            public void onResponse(Call<List<Categoria>> call, Response<List<Categoria>> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    callback.onSuccess(response.body());
+                } else {
+                    callback.onError("Erro ao carregar categorias.");
+                }
+            }
+
+            @Override
+            public void onFailure(Call<List<Categoria>> call, Throwable t) {
                 callback.onError("Erro de conexão: " + t.getMessage());
             }
         });

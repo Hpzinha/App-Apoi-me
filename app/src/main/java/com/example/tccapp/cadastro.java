@@ -1,7 +1,6 @@
 package com.example.tccapp;
 
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -12,7 +11,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 
-import com.example.tccapp.entity.Usuarios;
+import com.example.tccapp.entity.Usuario;
+import com.example.tccapp.services.UsuarioService;
 import com.example.tccapp.util.MenuLateral;
 import com.google.android.material.navigation.NavigationView;
 
@@ -67,7 +67,7 @@ public class cadastro extends AppCompatActivity {
                 return;
             }
 
-            Usuarios user = new Usuarios(email, nome, senha, celular);
+            Usuario user = new Usuario(email, nome, senha, celular);
 
             btCadastrar2.setEnabled(false);
             btCadastrar2.setText("Enviando...");
@@ -91,28 +91,11 @@ public class cadastro extends AppCompatActivity {
             });
         });
 
-        // CONTROLE MENU
-        SharedPreferences prefs = getSharedPreferences("usuario", MODE_PRIVATE);
-        boolean logado = prefs.getBoolean("logado", false);
-
-        if (logado) {
-            navigationView.getMenu().findItem(R.id.nav_login).setVisible(false);
-            navigationView.getMenu().findItem(R.id.nav_cadastro).setVisible(false);
-            navigationView.getMenu().findItem(R.id.nav_sair).setVisible(true);
-        } else {
-            navigationView.getMenu().findItem(R.id.nav_login).setVisible(true);
-            navigationView.getMenu().findItem(R.id.nav_cadastro).setVisible(true);
-            navigationView.getMenu().findItem(R.id.nav_sair).setVisible(false);
-        }
-
-        navigationView.setNavigationItemSelectedListener(item -> {
-            return MenuLateral.trocarTela(
-                    item.getItemId(),
-                    this,
-                    drawerLayout,
-                    getSharedPreferences("app_prefs", MODE_PRIVATE)
-            );
-        });
-
+        // Barra de navegação do mennu lateral
+        MenuLateral.configurar(
+                navigationView,
+                drawerLayout,
+                this
+        );
     }
 }

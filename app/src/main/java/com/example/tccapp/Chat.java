@@ -16,6 +16,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 //import com.example.tccapp.adapter.MensagemAdapter;
 //import com.example.tccapp.entity.Mensagem;
+import com.example.tccapp.util.MenuLateral;
 import com.google.android.material.navigation.NavigationView;
 
 import java.util.ArrayList;
@@ -65,79 +66,12 @@ public class Chat extends Activity {
             Toast.makeText(this, "Você já está no Início", Toast.LENGTH_SHORT).show();
         });
 
-        // verificar login
-        SharedPreferences prefs = getSharedPreferences("usuario", MODE_PRIVATE);
-        boolean logado = prefs.getBoolean("logado", false);
-
-        if (logado) {
-
-            navigationView.getMenu().findItem(R.id.nav_login).setVisible(false);
-            navigationView.getMenu().findItem(R.id.nav_cadastro).setVisible(false);
-            navigationView.getMenu().findItem(R.id.nav_sair).setVisible(true);
-
-        } else {
-
-            navigationView.getMenu().findItem(R.id.nav_login).setVisible(true);
-            navigationView.getMenu().findItem(R.id.nav_cadastro).setVisible(true);
-            navigationView.getMenu().findItem(R.id.nav_sair).setVisible(false);
-
-        }
-
-        navigationView.setNavigationItemSelectedListener(item -> {
-
-            int id = item.getItemId();
-
-            if (id == R.id.nav_home) {
-
-                startActivity(new Intent(this, pagina_inicial.class));
-
-            } else if (id == R.id.nav_sobre) {
-
-                startActivity(new Intent(this, sobre.class));
-
-            } else if (id == R.id.nav_cadastro) {
-
-                startActivity(new Intent(this, cadastro.class));
-
-            } else if (id == R.id.nav_login) {
-
-                startActivity(new Intent(this, telaLogin.class));
-
-            } else if (id == R.id.nav_contato) {
-
-                startActivity(new Intent(this, contato.class));
-
-            } else if (id == R.id.nav_anunciar) {
-
-                startActivity(new Intent(this, anuncio.class)); //colocar em tds as paginas
-
-            }else if (id == R.id.nav_historico) {
-
-                startActivity(new Intent(this, historico_servico.class));
-
-            } else if (id == R.id.nav_chat) {
-
-                Toast.makeText(this, "Você já está no Chat", Toast.LENGTH_SHORT).show();
-
-            } else if (id == R.id.nav_contratar) {
-
-                startActivity(new Intent(this, pagina_servicos.class));
-
-            } else if (id == R.id.nav_sair) {
-
-                SharedPreferences.Editor editor = prefs.edit();
-                editor.putBoolean("logado", false);
-                editor.apply();
-
-                Toast.makeText(this, "Você saiu da conta", Toast.LENGTH_SHORT).show();
-
-                startActivity(new Intent(this, pagina_inicial.class));
-                finish();
-            }
-
-            drawerLayout.closeDrawer(GravityCompat.START);
-            return true;
-        });
+        // Barra de navegação do mennu lateral
+        MenuLateral.configurar(
+                navigationView,
+                drawerLayout,
+                this
+        );
     }
 
 //    private void enviarMensagem() {

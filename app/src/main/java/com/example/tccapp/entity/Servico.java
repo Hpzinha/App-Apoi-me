@@ -2,7 +2,7 @@ package com.example.tccapp.entity;
 
 import com.google.gson.annotations.SerializedName;
 
-public class Servicos {
+public class Servico {
     private String nome;
     private String descricao;
     private int categoria;
@@ -15,11 +15,11 @@ public class Servicos {
     @SerializedName("chave")
     private int codigo;
 
-    public Servicos() {
+    public Servico() {
 
     }
 
-    public Servicos(String nome, String descricao, int categoria, String horario, String data, int idPrestador, int codigo) {
+    public Servico(String nome, String descricao, int categoria, String horario, String data, int idPrestador, int codigo) {
         this.nome = nome;
         this.descricao = descricao;
         this.categoria = categoria;

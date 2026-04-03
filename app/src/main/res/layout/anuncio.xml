@@ -14,22 +14,23 @@
         android:background="@color/fundoTela">
 
         <LinearLayout
+            android:id="@+id/spn"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:orientation="vertical"
-            android:gravity="center">
+            android:gravity="center"
+            android:orientation="vertical">
 
             <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content" />
 
             <!-- BARRA PESQUISA -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:background="@color/verdeMedio"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:background="@color/verdeMedio"
                 android:padding="15dp">
 
                 <ImageView
@@ -37,40 +38,40 @@
                     android:layout_width="40dp"
                     android:layout_height="40dp"
                     android:layout_gravity="center"
-                    android:scaleType="centerCrop"
                     android:background="@drawable/bg_logo_arredondada"
                     android:clipToOutline="true"
-                    android:src="@drawable/img"/>
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/img" />
 
                 <EditText
                     android:id="@+id/editTextText3"
                     android:layout_width="wrap_content"
                     android:layout_height="50dp"
-                    android:layout_weight="1"
                     android:layout_marginStart="10dp"
                     android:layout_marginEnd="10dp"
+                    android:layout_weight="1"
                     android:background="@drawable/bg_pesquisa"
                     android:hint="Pesquisa"
-                    android:textColorHint="@color/fundoTela"
                     android:paddingStart="10dp"
                     android:textColor="@color/black"
-                    android:textSize="18sp"/>
+                    android:textColorHint="@color/fundoTela"
+                    android:textSize="18sp" />
 
                 <ImageView
                     android:id="@+id/btnMenu"
                     android:layout_width="40dp"
                     android:layout_height="40dp"
                     android:src="@drawable/outline_clear_all_24"
-                    android:tint="@color/dourado"/>
+                    android:tint="@color/dourado" />
             </LinearLayout>
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="50dp"
                 android:text="Criar Anúncio"
                 android:textAlignment="center"
                 android:textColor="@color/dourado"
-                android:layout_marginTop="50dp"
                 android:textSize="35sp"
                 android:textStyle="bold" />
 
@@ -80,13 +81,14 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="15dp"
                 android:gravity="center"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:paddingHorizontal="24dp">
 
                 <EditText
                     android:id="@+id/txtImg"
-                    android:layout_width="300dp"
+                    android:layout_width="match_parent"
                     android:layout_height="50dp"
-                    android:layout_margin="15dp"
+                    android:layout_marginVertical="15dp"
                     android:background="@drawable/bg_edit"
                     android:hint="Imagem (opcional):"
                     android:inputType="text"
@@ -95,23 +97,18 @@
                     android:textColorHint="@color/dourado"
                     android:textSize="20sp" />
 
-                <EditText
-                    android:id="@+id/txtCategoria"
-                    android:layout_width="300dp"
+                <Spinner
+                    android:id="@+id/spnCategorias"
+                    android:layout_width="match_parent"
                     android:layout_height="50dp"
                     android:background="@drawable/bg_edit"
-                    android:hint="Tipo do Seriço:"
-                    android:inputType="text"
-                    android:padding="10dp"
-                    android:textColor="@color/black"
-                    android:textColorHint="@color/dourado"
-                    android:textSize="20sp" />
+                    android:padding="10dp" />
 
                 <EditText
                     android:id="@+id/txtNome"
-                    android:layout_width="300dp"
+                    android:layout_width="match_parent"
                     android:layout_height="50dp"
-                    android:layout_margin="15dp"
+                    android:layout_marginVertical="15dp"
                     android:background="@drawable/bg_edit"
                     android:hint="Nome do anuncio:"
                     android:inputType="text"
@@ -122,11 +119,14 @@
 
                 <EditText
                     android:id="@+id/txtData"
-                    android:layout_width="300dp"
+                    android:layout_width="match_parent"
                     android:layout_height="50dp"
                     android:background="@drawable/bg_edit"
-                    android:hint="Data:"
-                    android:inputType="number"
+                    android:clickable="true"
+                    android:cursorVisible="false"
+                    android:focusable="false"
+                    android:hint="Data (opcional)"
+                    android:inputType="none"
                     android:padding="10dp"
                     android:textColor="@color/black"
                     android:textColorHint="@color/dourado"
@@ -134,12 +134,15 @@
 
                 <EditText
                     android:id="@+id/txtHorario"
-                    android:layout_width="300dp"
+                    android:layout_width="match_parent"
                     android:layout_height="50dp"
-                    android:layout_margin="15dp"
+                    android:layout_marginVertical="15dp"
                     android:background="@drawable/bg_edit"
+                    android:clickable="true"
+                    android:cursorVisible="false"
+                    android:focusable="false"
                     android:hint="Horário (opcional):"
-                    android:inputType="number"
+                    android:inputType="none"
                     android:padding="10dp"
                     android:textColor="@color/black"
                     android:textColorHint="@color/dourado"
@@ -147,8 +150,9 @@
 
                 <EditText
                     android:id="@+id/txtDescricao"
-                    android:layout_width="300dp"
+                    android:layout_width="match_parent"
                     android:layout_height="50dp"
+                    android:layout_marginBottom="15dp"
                     android:background="@drawable/bg_edit"
                     android:hint="Descrição:"
                     android:inputType="text"
@@ -156,11 +160,9 @@
                     android:textColor="@color/black"
                     android:textColorHint="@color/dourado"
                     android:textSize="20sp" />
-
             </LinearLayout>
 
             <!-- BOTAO -->
-
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnCriar"
                 android:layout_width="200dp"
@@ -170,7 +172,7 @@
                 android:text="Criar"
                 android:textAllCaps="false"
                 android:textColor="@color/fundoTela"
-                android:textSize="20sp"/>
+                android:textSize="20sp" />
 
         </LinearLayout>
 
@@ -184,6 +186,6 @@
         android:background="@color/fundoTela"
         app:headerLayout="@layout/hearder_menu"
         app:itemTextColor="@color/black"
-        app:menu="@menu/menu_lateral"/>
+        app:menu="@menu/menu_lateral" />
 
 </androidx.drawerlayout.widget.DrawerLayout>

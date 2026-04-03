@@ -1,8 +1,6 @@
 package com.example.tccapp.entity;
 
-import com.google.gson.annotations.SerializedName;
-
-public class Usuarios {
+public class Usuario {
     private int id;
     private String email;
     private String nome;
@@ -10,17 +8,17 @@ public class Usuarios {
     private int chave;
     private String telefone;
 
-    public Usuarios() {
+    public Usuario() {
 
     }
 
-    public Usuarios(String email, String senha, int chave) {
+    public Usuario(String email, String senha, int chave) {
         this.email = email;
         this.senha = senha;
         this.chave = chave;
     }
 
-    public Usuarios(String email, String nome, String senha, String telefone) {
+    public Usuario(String email, String nome, String senha, String telefone) {
         this.email = email;
         this.nome = nome;
         this.senha = senha;

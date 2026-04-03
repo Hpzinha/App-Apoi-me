@@ -13,7 +13,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 
-import com.example.tccapp.entity.Usuarios;
+import com.example.tccapp.entity.Usuario;
+import com.example.tccapp.services.UsuarioService;
 import com.example.tccapp.util.MenuLateral;
 import com.google.android.material.navigation.NavigationView;
 
@@ -74,16 +75,15 @@ public class telaLogin extends AppCompatActivity {
             }
 
             int codigo = Integer.parseInt(codigoStr);
-            Usuarios userRequest = new Usuarios(email, senha, codigo);
+            Usuario userRequest = new Usuario(email, senha, codigo);
 
             btLogin.setEnabled(false);
             btLogin.setText("Entrando...");
 
-            // Usando o ServiceCallback com o tipo LoginResponse
             usuarioService.login(userRequest, new UsuarioService.ServiceCallback<UsuarioService.LoginResponse>() {
                 @Override
                 public void onSuccess(UsuarioService.LoginResponse resposta) {
-                    Usuarios userLogado = resposta.getUsuario();
+                    Usuario userLogado = resposta.getUsuario();
 
                     Toast.makeText(telaLogin.this, "Bem-vindo, " + userLogado.getNome(), Toast.LENGTH_SHORT).show();
 
@@ -122,28 +122,11 @@ public class telaLogin extends AppCompatActivity {
             startActivity(intent);
         });
 
-        // VERIFICAR LOGIN
-        SharedPreferences prefs = getSharedPreferences("usuario", MODE_PRIVATE);
-        boolean logado = prefs.getBoolean("logado", false);
-
-        if (logado) {
-            navigationView.getMenu().findItem(R.id.nav_login).setVisible(false);
-            navigationView.getMenu().findItem(R.id.nav_cadastro).setVisible(false);
-            navigationView.getMenu().findItem(R.id.nav_sair).setVisible(true);
-        } else {
-            navigationView.getMenu().findItem(R.id.nav_login).setVisible(true);
-            navigationView.getMenu().findItem(R.id.nav_cadastro).setVisible(true);
-            navigationView.getMenu().findItem(R.id.nav_sair).setVisible(false);
-        }
-
-        // CLIQUES DO MENU
-        navigationView.setNavigationItemSelectedListener(item -> {
-            return MenuLateral.trocarTela(
-                    item.getItemId(),
-                    this,
-                    drawerLayout,
-                    getSharedPreferences("app_prefs", MODE_PRIVATE)
-            );
-        });
+        // Barra de navegação do mennu lateral
+        MenuLateral.configurar(
+                navigationView,
+                drawerLayout,
+                this
+        );
     }
 }
