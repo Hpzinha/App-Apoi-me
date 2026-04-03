@@ -11,9 +11,9 @@ public class Servicos {
     @SerializedName("img")
     private String imagem;
     @SerializedName("prestador")
-    int idPrestador;
+    private int idPrestador;
     @SerializedName("chave")
-    int codigo;
+    private int codigo;
 
     public Servicos() {
 

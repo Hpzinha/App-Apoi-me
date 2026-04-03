@@ -35,14 +35,14 @@ public class UsuarioService {
         api = retrofit.create(UsuarioApi.class);
     }
 
-    public interface ServiceCallback {
-        void onSuccess(String mensagem);
+    public interface ServiceCallback<T> {
+        void onSuccess(T resultado);
+
         void onError(String erro);
     }
 
     // CADASTRO
-    public void cadastrar(Usuarios user, ServiceCallback callback) {
-
+    public void cadastrar(Usuarios user, ServiceCallback<String> callback) {
         api.cadastrar(user).enqueue(new Callback<ResponseBody>() {
 
             @Override
@@ -65,38 +65,51 @@ public class UsuarioService {
                 callback.onError("Erro de conexão: " + t.getMessage());
             }
         });
-
     }
 
     // LOGIN
-    public void login(Usuarios user, ServiceCallback callback) {
-
-        api.login(user).enqueue(new Callback<ResponseBody>() {
+    public void login(Usuarios user, ServiceCallback<LoginResponse> callback) {
+        api.login(user).enqueue(new Callback<LoginResponse>() {
 
             @Override
-            public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
-                try {
-                    if (response.isSuccessful()) {
-                        String resposta = response.body().string();
-                        callback.onSuccess(resposta);
-                    } else {
-                        String erro = response.errorBody().string();
-                        callback.onError("Erro: teste" + erro);
-                    }
-                } catch (Exception e) {
-                    callback.onError(e.getMessage());
+            public void onResponse(Call<LoginResponse> call, Response<LoginResponse> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    callback.onSuccess(response.body());
+                } else {
+                    callback.onError("Login falhou: verifique suas credenciais.");
                 }
-
             }
 
             @Override
-            public void onFailure(Call<ResponseBody> call, Throwable t) {
-
+            public void onFailure(Call<LoginResponse> call, Throwable t) {
                 callback.onError("Erro de conexão: " + t.getMessage());
-
             }
         });
-
     }
 
+    // LoginResponse.java
+    public class LoginResponse {
+        private String mensagem;
+        private Usuarios usuario; // Certifique-se que a classe Usuarios tem os campos id, nome, email, codigo
+
+        public String getMensagem() {
+            return mensagem;
+        }
+
+        public Usuarios getUsuario() {
+            return usuario;
+        }
+    }
+
+    public interface LoginCallback {
+        void onSuccess(LoginResponse response);
+
+        void onError(String erro);
+    }
+
+    public interface CadastroCallback {
+        void onSuccess(String mensagem);
+
+        void onError(String erro);
+    }
 }

@@ -72,13 +72,13 @@ public class cadastro extends AppCompatActivity {
             btCadastrar2.setEnabled(false);
             btCadastrar2.setText("Enviando...");
 
-            usuarioService.cadastrar(user, new UsuarioService.ServiceCallback() {
+            usuarioService.cadastrar(user, new UsuarioService.ServiceCallback<String>() {
                 @Override
                 public void onSuccess(String mensagem) {
-                    Toast.makeText(cadastro.this, "Cadastro realizado!", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(cadastro.this, "Cadastro realizado com sucesso!", Toast.LENGTH_SHORT).show();
 
-                    startActivity(new Intent(cadastro.this, telaLogin.class));
-
+                    Intent intent = new Intent(cadastro.this, telaLogin.class);
+                    startActivity(intent);
                     finish();
                 }
 
@@ -86,7 +86,6 @@ public class cadastro extends AppCompatActivity {
                 public void onError(String erro) {
                     btCadastrar2.setEnabled(true);
                     btCadastrar2.setText("Cadastrar");
-
                     Toast.makeText(cadastro.this, erro, Toast.LENGTH_LONG).show();
                 }
             });

@@ -27,11 +27,11 @@ import retrofit2.Response;
 
 public class anuncio extends Activity {
 
-    DrawerLayout drawerLayout;
-    ImageView btnMenu, logoInicio;
-    NavigationView navigationView;
-    EditText nome, descricao, categoria, data, horario, imagem;
-    Button btnCriar;
+    private DrawerLayout drawerLayout;
+    private ImageView btnMenu, logoInicio;
+    private NavigationView navigationView;
+    private EditText nome, descricao, categoria, data, horario, imagem;
+    private Button btnCriar;
 
     @SuppressLint("MissingInflatedId")
     @Override
@@ -72,14 +72,13 @@ public class anuncio extends Activity {
             Calendar cal = Calendar.getInstance();
 
             new DatePickerDialog(this, (view, y, m, d) -> {
-                data.setText(y + "-" + (m+1) + "-" + d);
+                data.setText(y + "-" + (m + 1) + "-" + d);
             },
                     cal.get(Calendar.YEAR),
                     cal.get(Calendar.MONTH),
                     cal.get(Calendar.DAY_OF_MONTH)
             ).show();
         });
-
 
         // abrir menu
         btnMenu.setOnClickListener(v ->
@@ -135,15 +134,15 @@ public class anuncio extends Activity {
         servico.setNome(nome.getText().toString());
         servico.setDescricao(descricao.getText().toString());
         servico.setCategoria(1);
-        servico.setData(data.getText().toString());
-        servico.setHorario(horario.getText().toString());
+        servico.setData("2026-12-02");
+        servico.setHorario("20:05");
         servico.setImagem(imagem.getText().toString());
 
         SharedPreferences prefs = getSharedPreferences("usuario", MODE_PRIVATE);
         int idPrestador = prefs.getInt("id", 0);
         int chave = prefs.getInt("chave", 0);
 
-        if (chave == 0) {
+        if (idPrestador == 0) {
             Toast.makeText(this, "Erro: usuário inválido", Toast.LENGTH_SHORT).show();
             return;
         }
@@ -151,30 +150,27 @@ public class anuncio extends Activity {
         servico.setIdPrestador(idPrestador);
         servico.setCodigo(chave);
 
-        ServicoApi api = new ServicoService().getApi();
+        ServicoService service = new ServicoService();
 
-        api.adicionarServico(servico).enqueue(new Callback<ResponseBody>() {
+        btnCriar.setEnabled(false);
+        btnCriar.setText("Enviando...");
+
+        service.addServico(servico, new ServicoService.ServiceCallback() {
             @Override
-            public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
+            public void onSuccess(String mensagem) {
+                Toast.makeText(anuncio.this, "Anuncio feito com sucesso!", Toast.LENGTH_SHORT).show();
 
-                btnCriar.setEnabled(true);
-                btnCriar.setText("Criar");
+                startActivity(new Intent(anuncio.this, anuncio.class));
 
-                if (response.isSuccessful()) {
-                    Toast.makeText(getApplicationContext(), "Serviço cadastrado!", Toast.LENGTH_SHORT).show();
-                    finish();
-                } else {
-                    Toast.makeText(getApplicationContext(), "Erro ao cadastrar", Toast.LENGTH_SHORT).show();
-                }
+                finish();
             }
 
             @Override
-            public void onFailure(Call<ResponseBody> call, Throwable t) {
-
+            public void onError(String erro) {
                 btnCriar.setEnabled(true);
                 btnCriar.setText("Criar");
 
-                Toast.makeText(getApplicationContext(), "Erro: " + t.getMessage(), Toast.LENGTH_LONG).show();
+                Toast.makeText(anuncio.this, erro, Toast.LENGTH_LONG).show();
             }
         });
     }

@@ -58,45 +58,46 @@ public class telaLogin extends AppCompatActivity {
         btLogin.setOnClickListener(v -> {
             String email = edtLogin.getText().toString().trim();
             String senha = edtSenha.getText().toString().trim();
-            int codigo = Integer.parseInt(edtCodigo.getText().toString());
+            String codigoStr = edtCodigo.getText().toString().trim();
 
             if (email.isEmpty()) {
                 edtLogin.setError("Digite o email");
                 return;
             }
-
             if (senha.isEmpty()) {
                 edtSenha.setError("Digite a senha");
                 return;
             }
-
-            if (codigo == 0) {
+            if (codigoStr.isEmpty()) {
                 edtCodigo.setError("Digite o código");
                 return;
             }
 
-            Usuarios user = new Usuarios(email, senha, codigo);
+            int codigo = Integer.parseInt(codigoStr);
+            Usuarios userRequest = new Usuarios(email, senha, codigo);
 
             btLogin.setEnabled(false);
             btLogin.setText("Entrando...");
 
-            usuarioService.login(user, new UsuarioService.ServiceCallback() {
+            // Usando o ServiceCallback com o tipo LoginResponse
+            usuarioService.login(userRequest, new UsuarioService.ServiceCallback<UsuarioService.LoginResponse>() {
                 @Override
-                public void onSuccess(String mensagem) {
-                    Toast.makeText(telaLogin.this, "Login efetuado!", Toast.LENGTH_SHORT).show();
+                public void onSuccess(UsuarioService.LoginResponse resposta) {
+                    Usuarios userLogado = resposta.getUsuario();
+
+                    Toast.makeText(telaLogin.this, "Bem-vindo, " + userLogado.getNome(), Toast.LENGTH_SHORT).show();
 
                     SharedPreferences prefs = getSharedPreferences("usuario", MODE_PRIVATE);
                     SharedPreferences.Editor editor = prefs.edit();
 
                     editor.putBoolean("logado", true);
-                    editor.putInt("id", user.getId());
-                    editor.putString("nome", user.getNome());
-                    editor.putInt("chave", user.getChave());
-
+                    editor.putInt("id", userLogado.getId());
+                    editor.putString("nome", userLogado.getNome());
+                    editor.putString("email", userLogado.getEmail());
+                    editor.putInt("chave", userLogado.getChave());
                     editor.apply();
 
-                    Intent intent = new Intent(telaLogin.this, pagina_inicial.class);
-                    startActivity(intent);
+                    startActivity(new Intent(telaLogin.this, pagina_inicial.class));
                     finish();
                 }
 
@@ -104,7 +105,6 @@ public class telaLogin extends AppCompatActivity {
                 public void onError(String erro) {
                     btLogin.setEnabled(true);
                     btLogin.setText("Entrar");
-
                     Toast.makeText(telaLogin.this, erro, Toast.LENGTH_LONG).show();
                 }
             });

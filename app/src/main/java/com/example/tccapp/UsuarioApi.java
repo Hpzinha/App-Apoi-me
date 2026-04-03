@@ -12,5 +12,5 @@ public interface UsuarioApi {
     Call<ResponseBody> cadastrar(@Body Usuarios usuarios);
 
     @POST("login")
-    Call<ResponseBody> login(@Body Usuarios usuarios);
+    Call<UsuarioService.LoginResponse> login(@Body Usuarios user);
 }
