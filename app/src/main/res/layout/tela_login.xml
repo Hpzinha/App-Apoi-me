@@ -110,7 +110,7 @@
                         android:orientation="vertical">
 
                         <EditText
-                            android:id="@+id/txtAcesso"
+                            android:id="@+id/txtVerificar"
                             android:layout_width="300dp"
                             android:layout_height="50dp"
                             android:background="@drawable/bg_edit"
@@ -157,7 +157,7 @@
                     </LinearLayout>
 
                     <androidx.appcompat.widget.AppCompatButton
-                        android:id="@+id/btnCriar"
+                        android:id="@+id/btnVerificar"
                         android:layout_width="200dp"
                         android:layout_height="50dp"
                         android:background="@drawable/bg_buttom"

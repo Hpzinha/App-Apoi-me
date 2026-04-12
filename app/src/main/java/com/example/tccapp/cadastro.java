@@ -75,9 +75,10 @@ public class cadastro extends AppCompatActivity {
             usuarioService.cadastrar(user, new UsuarioService.ServiceCallback<String>() {
                 @Override
                 public void onSuccess(String mensagem) {
-                    Toast.makeText(cadastro.this, "Cadastro realizado com sucesso!", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(cadastro.this, "Verifique seu e-mail!", Toast.LENGTH_SHORT).show();
 
-                    Intent intent = new Intent(cadastro.this, telaLogin.class);
+                    Intent intent = new Intent(cadastro.this, verificarCodigo.class);
+                    intent.putExtra("email", email);
                     startActivity(intent);
                     finish();
                 }

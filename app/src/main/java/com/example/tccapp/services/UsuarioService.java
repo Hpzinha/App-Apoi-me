@@ -2,6 +2,10 @@ package com.example.tccapp.services;
 
 import com.example.tccapp.apis.UsuarioApi;
 import com.example.tccapp.entity.Usuario;
+import com.example.tccapp.util.LinkApi;
+
+import java.util.HashMap;
+import java.util.Map;
 
 import okhttp3.OkHttpClient;
 import okhttp3.ResponseBody;
@@ -17,7 +21,7 @@ public class UsuarioService {
 
     private UsuarioApi api;
 
-    private String baseUrl = "https://api-js-gamma.vercel.app/";
+    private String baseUrl = LinkApi.getAPI_URL();
 
     public UsuarioService() {
         HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
@@ -91,7 +95,7 @@ public class UsuarioService {
     // LoginResponse.java
     public class LoginResponse {
         private String mensagem;
-        private Usuario usuario; // Certifique-se que a classe Usuarios tem os campos id, nome, email, codigo
+        private Usuario usuario;
 
         public String getMensagem() {
             return mensagem;
@@ -112,5 +116,32 @@ public class UsuarioService {
         void onSuccess(String mensagem);
 
         void onError(String erro);
+    }
+
+    // Dentro de UsuarioService.java
+    public void verificarCodigo(String email, String codigo, ServiceCallback<String> callback) {
+        Map<String, String> dados = new HashMap<>();
+        dados.put("email", email);
+        dados.put("codigo", codigo);
+
+        api.verificarCodigo(dados).enqueue(new Callback<ResponseBody>() {
+            @Override
+            public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
+                try {
+                    if (response.isSuccessful()) {
+                        callback.onSuccess("E-mail verificado com sucesso!");
+                    } else {
+                        callback.onError("Código incorreto ou expirado.");
+                    }
+                } catch (Exception e) {
+                    callback.onError(e.getMessage());
+                }
+            }
+
+            @Override
+            public void onFailure(Call<ResponseBody> call, Throwable t) {
+                callback.onError("Erro de conexão.");
+            }
+        });
     }
 }

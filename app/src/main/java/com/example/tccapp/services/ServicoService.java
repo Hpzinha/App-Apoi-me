@@ -3,6 +3,7 @@ package com.example.tccapp.services;
 import com.example.tccapp.apis.ServicoApi;
 import com.example.tccapp.entity.Categoria;
 import com.example.tccapp.entity.Servico;
+import com.example.tccapp.util.LinkApi;
 
 import java.util.List;
 
@@ -17,8 +18,7 @@ import retrofit2.converter.gson.GsonConverterFactory;
 
 public class ServicoService {
 
-    private final String BASE_URL = "https://api-js-gamma.vercel.app/";
-    private Retrofit retrofit = null;
+    private final String BASE_URL = LinkApi.getAPI_URL();
 
     ServicoApi api;
     public ServicoService() {

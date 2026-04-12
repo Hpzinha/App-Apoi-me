@@ -48,9 +48,9 @@ public class telaLogin extends AppCompatActivity {
         // CAMPOS
         EditText edtLogin = findViewById(R.id.txtEmail);
         EditText edtSenha = findViewById(R.id.txtSenha);
-        EditText edtCodigo = findViewById(R.id.txtAcesso);
+        EditText edtCodigo = findViewById(R.id.txtVerificar);
 
-        Button btLogin = findViewById(R.id.btnCriar);
+        Button btLogin = findViewById(R.id.btnVerificar);
         Button btCadastrarL = findViewById(R.id.btCadastrarL);
 
         TextView txtEsqueciSenha = findViewById(R.id.esqueciSenha);

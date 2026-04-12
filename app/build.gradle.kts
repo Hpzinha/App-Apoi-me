@@ -1,14 +1,20 @@
+import java.io.FileInputStream
+import java.util.Properties
+
+val properties = Properties()
+if(rootProject.file("local.properties").exists()){
+    properties.load(FileInputStream(rootProject.file("local.properties")))
+}
+
 plugins {
     alias(libs.plugins.android.application)
 }
 
 android {
+    val apiUrl = properties.getProperty("API_URL")
+
     namespace = "com.example.tccapp"
-    compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
-    }
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.example.tccapp"
@@ -27,8 +33,19 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+
+            buildConfigField("String", "BD_URL", "\"${apiUrl}\"")
+        }
+
+        debug {
+            buildConfigField("String", "BD_URL", "\"${apiUrl}\"")
         }
     }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
@@ -37,11 +54,7 @@ android {
 
 dependencies {
     implementation("com.squareup.retrofit2:retrofit:2.9.0")
-
-    // 2. Tradutor GSON
     implementation("com.squareup.retrofit2:converter-gson:2.9.0")
-
-    // 3. Motor de conexão e Logs (OkHttp)
     implementation("com.squareup.okhttp3:okhttp:4.11.0")
     implementation("com.squareup.okhttp3:logging-interceptor:4.11.0")
     implementation(libs.appcompat)
@@ -51,6 +64,4 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
-
-
 }

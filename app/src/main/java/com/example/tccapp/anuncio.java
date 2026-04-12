@@ -9,7 +9,6 @@ import android.content.SharedPreferences;
 import android.icu.util.Calendar;
 import android.os.Bundle;
 import android.text.InputType;
-import android.view.Menu;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
@@ -57,7 +56,7 @@ public class anuncio extends Activity {
         horario = findViewById(R.id.txtHorario);
         horario.setInputType(InputType.TYPE_NULL);
 
-        btnCriar = findViewById(R.id.btnCriar);
+        btnCriar = findViewById(R.id.btnVerificar);
         btnCriar.setOnClickListener(v -> cadastrarServico());
 
         drawerLayout = findViewById(R.id.drawerLayout);
