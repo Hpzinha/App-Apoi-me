@@ -2,6 +2,7 @@ package com.example.tccapp;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
@@ -17,8 +18,10 @@ public class verificarCodigo extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setContentView(R.layout.codigo_verificar);
 
-        email = getIntent().getStringExtra("email");
+        SharedPreferences prefs = getSharedPreferences("Email", MODE_PRIVATE);
+        email = prefs.getString("email", "");
         txtVerificar = findViewById(R.id.txtVerificar);
         btnVerificar = findViewById(R.id.btnVerificar);
 

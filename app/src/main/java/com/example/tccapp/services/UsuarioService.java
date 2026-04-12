@@ -78,10 +78,12 @@ public class UsuarioService {
 
             @Override
             public void onResponse(Call<LoginResponse> call, Response<LoginResponse> response) {
-                if (response.isSuccessful() && response.body() != null) {
+                if (response.isSuccessful()) {
                     callback.onSuccess(response.body());
+                } else if (response.code() == 403) {
+                    callback.onError("VERIFICACAO_PENDENTE");
                 } else {
-                    callback.onError("Login falhou: verifique suas credenciais.");
+                    callback.onError("Login falhou.");
                 }
             }
 

@@ -24,6 +24,7 @@
         <activity android:name=".pagina_inicial"/>
         <activity android:name=".PaginaEsqueciSenha"/>
         <activity android:name=".telaLogin"/>
+        <activity android:name=".verificarCodigo"/>
         <activity android:name=".sobre"/>
 
         <activity

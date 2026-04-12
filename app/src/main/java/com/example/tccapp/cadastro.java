@@ -1,6 +1,8 @@
 package com.example.tccapp;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -15,6 +17,8 @@ import com.example.tccapp.entity.Usuario;
 import com.example.tccapp.services.UsuarioService;
 import com.example.tccapp.util.MenuLateral;
 import com.google.android.material.navigation.NavigationView;
+
+import org.json.JSONObject;
 
 public class cadastro extends AppCompatActivity {
 
@@ -75,28 +79,45 @@ public class cadastro extends AppCompatActivity {
             usuarioService.cadastrar(user, new UsuarioService.ServiceCallback<String>() {
                 @Override
                 public void onSuccess(String mensagem) {
-                    Toast.makeText(cadastro.this, "Verifique seu e-mail!", Toast.LENGTH_SHORT).show();
-
-                    Intent intent = new Intent(cadastro.this, verificarCodigo.class);
-                    intent.putExtra("email", email);
-                    startActivity(intent);
-                    finish();
+                    // Cadastro novo: vai para verificação
+                    irParaVerificacao(email);
                 }
 
                 @Override
-                public void onError(String erro) {
+                public void onError(String erroJson) {
                     btCadastrar2.setEnabled(true);
                     btCadastrar2.setText("Cadastrar");
-                    Toast.makeText(cadastro.this, erro, Toast.LENGTH_LONG).show();
+
+                    try {
+                        JSONObject json = new JSONObject(erroJson.replace("Erro: ", ""));
+
+                        if (json.has("validar") && json.getBoolean("validar")) {
+                            Toast.makeText(cadastro.this, "Finalize sua verificação!", Toast.LENGTH_SHORT).show();
+                            irParaVerificacao(json.getString("email"));
+                        } else {
+                            Toast.makeText(cadastro.this, json.getString("erro"), Toast.LENGTH_LONG).show();
+                        }
+                    } catch (Exception e) {
+                        Toast.makeText(cadastro.this, erroJson, Toast.LENGTH_LONG).show();
+                    }
                 }
             });
         });
 
-        // Barra de navegação do mennu lateral
         MenuLateral.configurar(
                 navigationView,
                 drawerLayout,
                 this
         );
+    }
+
+    private void irParaVerificacao(String email) {
+        SharedPreferences prefs = getSharedPreferences("Email", MODE_PRIVATE);
+        SharedPreferences.Editor editor = prefs.edit();
+        editor.putString("email", email);
+        editor.apply();
+
+        Intent intent = new Intent(cadastro.this, verificarCodigo.class);
+        startActivity(intent);
     }
 }
